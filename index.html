@@ -577,11 +577,15 @@ var SENS=[0.0, 2.278, -0.105];var EM=[-2.086,1.148,-0.838];var BEACON=[-2.06,2.3
     x.fillStyle='#dfe9ea';x.fillRect(6,52,49,24);x.lineWidth=.8;x.strokeStyle='#2563eb';x.beginPath();x.moveTo(8,72);x.lineTo(20,60);x.lineTo(32,65);x.lineTo(52,55);x.stroke();
     x.strokeStyle='#16a37f';x.beginPath();x.moveTo(9,55);x.lineTo(26,64);x.lineTo(53,74);x.stroke();x.fillStyle='#fff';x.font='bold 4.4px Poppins, sans-serif';x.fillText('Boa viagem!',6,84);x.restore()},14)}
   function ov(mesh,pid,tex,face){var o=new THREE.Mesh(new THREE.ShapeGeometry(geo(pid).userData.shape,4),new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false,roughness:.8,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
-    o.position.z=face===0?-.06:SH[pid].t+.06;mesh.add(o)}
+    o.position.z=face===0?-.06:SH[pid].t+.06;if(pid=='VI-1'){o.renderOrder=5;o.material.roughness=.35}mesh.add(o)}
   var TXF={'CO-1':function(){return engr('CO-1','rgba(60,28,8,.75)','#333',.7)},'PI-TT':function(){return engr('PI-TT','#000','rgba(150,110,0,.55)')},
     'CO-8':function(){return engr('CO-8','rgba(160,190,240,.7)','#fff',.45)},'BA-UF':function(){return engr('BA-UF','#111','#111')},
-    'VI-1':function(){return locT('VI-1',function(x){x.lineWidth=.16;x.strokeStyle='rgba(255,255,255,.85)';x.fillStyle='rgba(225,245,248,.42)';
-      (SH['VI-1'].pf||[]).forEach(function(c){x.beginPath();x.arc(c[0],c[1],c[2],0,7);x.fill();x.stroke()})},12)},
+    'VI-1':function(){var b=bnd(SH['VI-1']),W=b[2]-b[0],Hh=b[3]-b[1],k=2040/Hh;
+      var t=T(function(x){x.setTransform(k,0,0,-k,-b[0]*k,b[3]*k);
+        var P=SH['VI-1'].pf||[];x.fillStyle='rgba(225,246,248,.10)';x.fillRect(b[0],b[1],W,Hh);
+        x.fillStyle='rgba(16,96,104,.95)';P.forEach(function(c){x.beginPath();x.arc(c[0],c[1],c[2],0,7);x.fill()});
+        },Math.ceil(W*k),Math.ceil(Hh*k));
+      t.repeat.set(1/W,1/Hh);t.offset.set(-b[0]/W,-b[1]/Hh);t.anisotropy=16;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t},
     'TO-1':function(){return logoT('TO-1')},'TO-2':function(){return logoT('TO-2')},'TO-5':screenT},txc={};
   function FK(pid){if(/^(CO-4|CO-5|CO-6|CO-2|CO-3)$/.test(pid))return 'roof';if(/^CO-[789]$/.test(pid))return 'solar';if(/^TR/.test(pid))return 'tes';if(/^PL/.test(pid))return 'pil';
     if(/^TO/.test(pid))return 'totem';if(/^(EM|VI-4)/.test(pid))return 'sos';if(/^LD/.test(pid))return 'led';if(pid=='CO-1')return 'forro';if(pid=='PA-CB')return 'cobo';
@@ -620,12 +624,12 @@ var SENS=[0.0, 2.278, -0.105];var EM=[-2.086,1.148,-0.838];var BEACON=[-2.06,2.3
   // botão de emergência (na abertura do pilar PL1) + sirene sob a laje, ao lado do totem
   var sos=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.04,24),sb);sos.rotation.z=DP/2;sos.position.set(EM[0]-.03,EM[1],EM[2]);sos.userData.f='sos';H.add(sos);
   var bm=new THREE.MeshStandardMaterial({color:0xe5303c,emissive:0xe5303c,emissiveIntensity:0,roughness:.3,transparent:true,opacity:.9});
-  var bc=new THREE.Mesh(new THREE.SphereGeometry(.08,20,16,0,7,0,1.6),bm);bc.rotation.x=DP;bc.position.set(BEACON[0],BEACON[1],BEACON[2]);bc.userData.f='beacon';H.add(bc);
+  var bc=new THREE.Mesh(new THREE.SphereGeometry(.08,20,16,0,7,0,1.6),bm);bc.rotation.x=DP;bc.position.set(BEACON[0],BEACON[1],BEACON[2]);bc.userData.f='beacon';bc.visible=false;H.add(bc);
   var bl=new THREE.PointLight(0xff3040,0,7);bl.position.set(BEACON[0]+.3,BEACON[1]-.2,BEACON[2]);H.add(bl);
 
   // alto-falante do aviso sonoro (topo do totem, voltado para dentro)
-  var spk=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.03,24),Mc(0x1b2a30,{roughness:.6}));spk.rotation.z=DP/2;spk.position.set(-2.0,2.02,.15);spk.userData.f='audio';H.add(spk);
-  var spg=new THREE.Mesh(new THREE.CircleGeometry(.045,24),Mc(0x5d6b72,{roughness:.4,metalness:.5}));spg.rotation.y=DP/2;spg.position.set(-1.984,2.02,.15);spg.userData.f='audio';H.add(spg);
+  var spk=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.03,24),Mc(0x1b2a30,{roughness:.6}));spk.rotation.z=DP/2;spk.position.set(-2.0,2.2,.15);spk.userData.f='audio';H.add(spk);
+  var spg=new THREE.Mesh(new THREE.CircleGeometry(.045,24),Mc(0x5d6b72,{roughness:.4,metalness:.5}));spg.rotation.y=DP/2;spg.position.set(-1.984,2.2,.15);spg.userData.f='audio';H.add(spg);
   // Wi-Fi: ponto de acesso no forro + ondas de sinal
   var APz=-.42,APy=2.298+.1*(APz-.094),AP=new THREE.Group();AP.position.set(1.0,APy,APz);H.add(AP);
   var apb=new THREE.Mesh(new THREE.CylinderGeometry(.09,.095,.03,32),Mc(0xf4f6f7,{roughness:.35}));apb.position.y=-.015;apb.userData.f='wifi';AP.add(apb);
@@ -634,6 +638,13 @@ var SENS=[0.0, 2.278, -0.105];var EM=[-2.086,1.148,-0.838];var BEACON=[-2.06,2.3
   var wifiI=T(function(x,w,h){x.strokeStyle='#ffffff';x.lineCap='round';x.lineWidth=w*.09;x.fillStyle='#0f8f8a';x.beginPath();x.arc(w/2,h/2,w/2-2,0,7);x.fill();
     [.34,.24,.14].forEach(function(r){x.beginPath();x.arc(w/2,h*.68,w*r,-DP*.78,-DP*.22);x.stroke()});x.fillStyle='#fff';x.beginPath();x.arc(w/2,h*.68,w*.05,0,7);x.fill()},128,128);
   var wifiS=new THREE.Sprite(new THREE.SpriteMaterial({map:wifiI,transparent:true,depthWrite:false,opacity:0}));wifiS.scale.set(.22,.22,1);H.add(wifiS);
+  // câmera de vigilância (dome) sob o forro, perto da frente, olhando para a calçada e o interior
+  var CMz=.35,CMy=2.298+.1*(CMz-.094),CM=new THREE.Group();CM.position.set(-1.35,CMy,CMz);CM.scale.setScalar(1.5);H.add(CM);
+  var cmb=new THREE.Mesh(new THREE.CylinderGeometry(.075,.08,.035,32),Mc(0xf1f3f4,{roughness:.35}));cmb.position.y=-.018;cmb.userData.f='cam';CM.add(cmb);
+  var cmd=new THREE.Mesh(new THREE.SphereGeometry(.066,32,16,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshStandardMaterial({color:0x1a2228,roughness:.08,metalness:.4,transparent:true,opacity:.82}));cmd.position.y=-.035;cmd.userData.f='cam';CM.add(cmd);
+  var cml=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,.03,16),Mc(0x0b0f12,{roughness:.2}));cml.rotation.x=-.9;cml.position.set(0,-.07,.03);cml.userData.f='cam';CM.add(cml);
+  var cmr=new THREE.Mesh(new THREE.SphereGeometry(.007,8,8),new THREE.MeshBasicMaterial({color:0xff2a2a}));cmr.position.set(.045,-.04,.035);CM.add(cmr);
+  setInterval(function(){cmr.visible=!cmr.visible},900);
 
   // ===== ambiente realista: água, skyline, palmeiras =====
   var water=new THREE.Mesh(new THREE.CircleGeometry(60,48),M(0x4d8f9b,{roughness:.12,metalness:.3}));water.rotation.x=-Math.PI/2;water.position.y=-.35;G.add(water);
@@ -778,7 +789,7 @@ var SENS=[0.0, 2.278, -0.105];var EM=[-2.086,1.148,-0.838];var BEACON=[-2.06,2.3
    beacon:['','Sirene e luz de alerta','Disparadas pelo botão de emergência: chamam atenção na hora enquanto a central é avisada. Clique para testar.',1],
    sens:['','Sensor de presença','Detecta quem se aproxima e acende os LEDs do teto automaticamente.'],
    led:['','Iluminação LED','Três LEDs principais e dois de apoio no forro de madeira, protegidos por lentes transparentes.'],
-   forro:['','Forro de madeira','Forro de ripas sob a cobertura, onde ficam os LEDs, o sensor de presença e o Wi-Fi.'],
+   forro:['','Forro de madeira','Forro de ripas sob a cobertura, onde ficam os LEDs, o sensor de presença, o Wi-Fi e a câmera de vigilância.'],
    cobo:['','Cobogó pernambucano','Painéis vazados entre os pilares, do piso ao teto: ventilação, sombra e identidade local.'],
    banco:['','Bancos de madeira','Dois bancos com encosto, sem apoio de braço, com lugar para pelo menos cinco pessoas.'],
    usb:['','Carregador USB','Entradas USB sob o assento, nas pontas de cada banco: o celular não descarrega na espera.'],
@@ -788,6 +799,7 @@ var SENS=[0.0, 2.278, -0.105];var EM=[-2.086,1.148,-0.838];var BEACON=[-2.06,2.3
    vidro:['','Laterais de vidro','À direita, o vidro vai do pilar de trás até a metade da parada; à esquerda, fecha o trecho entre a tesoura e o totem. Protege do vento e da chuva sem esconder a rua.'],
    vlogo:['','Vidro com a logo','Vidro traseiro central com a logo EntreVias vazada em furos: identidade da parada sem fechar a vista.'],
    jard:['','Jardineiras','Jardineiras nas pontas da parada trazem verde para a calçada.'],
+   cam:['','Câmera de vigilância','Câmera no teto da parada monitora a calçada e o interior, reforçando a segurança de quem espera, inclusive à noite.'],
    wifi:['','Wi-Fi grátis','Ponto de acesso no forro: quem espera fica conectado sem gastar o plano de dados.'],
    audio:['','Aviso sonoro','A parada anuncia por voz a linha que está chegando, apoiando pessoas com deficiência visual e quem está distraído. Clique para ouvir.',2],
    placa:['','Placa de parada','Sinalização de ponto de ônibus com as linhas que atendem o local, como nas paradas do Recife.']};
