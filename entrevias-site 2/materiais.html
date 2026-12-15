@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EntreVias – Materiais e Documentos Essenciais</title>
+<meta name="description" content="O acervo técnico e documental do desenvolvimento da parada inteligente EntreVias.">
+<link rel="icon" href="assets/img/identidade/simbolo_principal.png">
+<style>
+
+@font-face{font-family:'Sedgwick Ave Display';font-display:swap;src:url(assets/fonts/sedgwick-ave-display-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(assets/fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(assets/fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(assets/fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(assets/fonts/poppins-700.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(assets/fonts/baloo2-800.woff2) format('woff2')}
+:root{--bg:#071a36;--bg2:#0c2547;--tx:#eef4fa;--mut:#9fb4cb;--line:#1c3b63;--sig:#5fe3d3;--teal:#14a3a0;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,rgba(20,163,160,.16),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(47,107,255,.10),transparent 60%),var(--bg);color:var(--tx);font:400 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wm{font-family:'Sedgwick Ave Display',Poppins,cursive;font-weight:400}
+h1,h2{font-family:'Sedgwick Ave Display',Poppins,cursive;font-weight:400;line-height:1.02;letter-spacing:.01em;margin:0 0 18px}
+h1{font-size:clamp(44px,6vw,96px)}h2{font-size:clamp(36px,4.4vw,68px)}
+h3{margin:0 0 6px;font-size:19px}
+.eyb{font:600 12px/1.4 var(--mono);letter-spacing:.22em;color:var(--sig);text-transform:uppercase;margin:0 0 16px}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--mut);max-width:60ch;margin:0}
+section{position:relative;padding:12vh 5vw}
+.wide{max-width:1320px;margin:0 auto}
+
+/* navegação */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:22px;padding:12px 3.2vw;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;margin-right:auto}
+.brand img{height:40px}
+nav .l{text-decoration:none;font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+nav .l em{font:600 10.5px var(--mono);font-style:normal;color:var(--mut)}
+nav .l:hover em{color:var(--sig)}
+nav .bk{border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+nav .bk:hover{border-color:var(--sig)}
+@media(max-width:760px){nav .l:not(.bk){display:none}}
+
+/* abertura */
+.hero{padding:10vh 5vw 4vh}
+.hero .wide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5vw;align-items:end}
+.hero .meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.hero .meta div{padding:14px 0;border-bottom:1px solid var(--line)}
+.hero .meta div:nth-child(odd){border-right:1px solid var(--line);padding-right:16px}.hero .meta div:nth-child(even){padding-left:16px}
+.hero dt{font:600 10.5px/1 var(--mono);letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.hero dd{margin:6px 0 0;font:800 24px/1.05 'Baloo 2',Poppins,sans-serif}
+@media(max-width:900px){.hero .wide{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------------- materiais e documentos ---------------- */
+.mat-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:28px}
+.mf2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.mf2 button{font:600 13px Poppins,sans-serif;color:var(--tx);background:transparent;border:1px solid var(--line);padding:9px 14px;border-radius:999px;cursor:pointer;transition:.25s}
+.mf2 button em{font:600 10.5px var(--mono);font-style:normal;color:var(--mut);margin-right:6px}
+.mf2 button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}.mf2 button.on em{color:inherit;opacity:.6}
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.doc{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);transition:transform .4s var(--ease),border-color .4s,opacity .35s}
+.doc:hover{transform:translateY(-6px);border-color:var(--sig)}
+.doc.hide{display:none}
+.doc .th{position:relative;aspect-ratio:4/3;background:#e9eef3;overflow:hidden;display:grid;place-items:center}
+.doc .th img{max-width:78%;max-height:86%;object-fit:contain;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transform:rotate(-2deg) translateY(6px);transition:transform .5s var(--ease)}
+.doc:hover .th img{transform:rotate(0) translateY(0) scale(1.04)}
+.doc .th.lk{background:linear-gradient(135deg,#0a2d5c,#0d6f7a)}
+.doc .th.lk svg{width:52px;height:52px;color:#5fe3d3}
+.doc .code{position:absolute;left:12px;top:12px;font:600 10.5px/1 var(--mono);letter-spacing:.14em;color:#0a2d5c;background:#fff;padding:7px 9px;border-radius:8px}
+.doc .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.doc .ty{font:600 10.5px/1.3 var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.doc h3{margin:0;font-size:16.5px;line-height:1.25}
+.doc p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.5;flex:1}
+.doc .ac{display:flex;gap:8px;margin-top:10px}
+.doc .ac a{flex:1;text-align:center;font:600 13px Poppins,sans-serif;text-decoration:none;padding:9px 10px;border-radius:999px;border:1px solid var(--line);color:var(--tx)}
+.doc .ac a.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.doc .ac a:hover{border-color:var(--sig)}
+@media(max-width:1180px){.docs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.mat-h{grid-template-columns:1fr}.docs{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.docs{grid-template-columns:1fr}}
+
+
+.mat-h{margin-bottom:34px}
+.groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--line);margin:0 0 40px}
+.groups div{padding:18px 16px;border-right:1px solid var(--line)}.groups div:last-child{border-right:0}
+.groups b{display:block;font:800 34px/1 'Baloo 2',sans-serif}.groups span{display:block;margin-top:6px;font:600 10.5px/1.4 var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+@media(max-width:900px){.groups{grid-template-columns:repeat(2,1fr)}.groups div{border-bottom:1px solid var(--line)}}
+footer{padding:6vh 5vw 8vh;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--sig);font-weight:600}
+.rz{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rz.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand wm" href="index.html"><img src="assets/img/identidade/simbolo_principal.png" alt="">EntreVias</a>
+  <a class="l" href="#acervo"><em>01</em>Acervo</a>
+  <a class="l" href="logomarca.html"><em>02</em>Identidade</a>
+  <a class="l" href="apresentacao/sr2.html" target="_blank" rel="noopener"><em>03</em>Apresentação SR2 ↗</a>
+  <a class="l bk" href="index.html">← Voltar ao site</a>
+</nav>
+
+<header class="hero">
+  <div class="wide">
+    <div class="rz">
+      <p class="eyb">Materiais e documentos essenciais</p>
+      <h1>O acervo da parada.</h1>
+      <p class="lede">Os documentos que registram o desenvolvimento da EntreVias, da pesquisa à apresentação, organizados por finalidade. Abra cada um aqui ou baixe o arquivo original.</p>
+    </div>
+    <dl class="meta rz">
+      <div><dt>Documentos em PDF</dt><dd>5</dd></div>
+      <div><dt>Itens no acervo</dt><dd>17</dd></div>
+      <div><dt>Do processo</dt><dd>Figma e Canva</dd></div>
+      <div><dt>Resultado</dt><dd>SR2 e vídeo</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section id="acervo" style="padding-top:4vh">
+  <div class="wide">
+    <div class="groups rz">
+      <div><b>01</b><span>Pesquisa e referências</span></div>
+      <div><b>02</b><span>Projeto e engenharia</span></div>
+      <div><b>03</b><span>Identidade visual</span></div>
+      <div><b>04</b><span>Cidade e conectividade</span></div>
+      <div><b>05</b><span>Código</span></div>
+      <div><b>06</b><span>Apresentações e processo</span></div>
+    </div>
+    <div class="mf2 rz" id="mf2"></div>
+    <div class="docs rz" id="docs"></div>
+  </div>
+</section>
+
+<footer>© 2026 EntreVias · Grupo 11 · CESAR School · <a href="index.html">Voltar ao site</a> · <a href="logomarca.html">Identidade visual</a> · <a href="https://github.com/Lorenaohana5/site_entrevias" target="_blank" rel="noopener">Código do site ↗</a> · <a href="https://github.com/Gabriel-Andradee/Entre-Vias" target="_blank" rel="noopener">Código do projeto ↗</a></footer>
+<script src="assets/js/arq.js"></script>
+</body>
+</html>

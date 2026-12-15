@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EntreVias – Conceito e construção da logomarca</title>
+<meta name="description" content="Como a identidade visual da EntreVias foi construída: da estampa do banco do ônibus à marca final.">
+<link rel="icon" href="assets/img/identidade/simbolo_principal.png">
+<style>
+@font-face{font-family:'Sedgwick Ave Display';font-display:swap;src:url(assets/fonts/sedgwick-ave-display-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(assets/fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(assets/fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(assets/fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(assets/fonts/poppins-700.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(assets/fonts/baloo2-800.woff2) format('woff2')}
+:root{--bg:#071a36;--bg2:#0c2547;--tx:#eef4fa;--mut:#9fb4cb;--line:#1c3b63;--sig:#5fe3d3;--teal:#14a3a0;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,rgba(20,163,160,.16),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(47,107,255,.10),transparent 60%),var(--bg);color:var(--tx);font:400 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wm{font-family:'Sedgwick Ave Display',Poppins,cursive;font-weight:400}
+h1,h2{font-family:'Sedgwick Ave Display',Poppins,cursive;font-weight:400;line-height:1.02;letter-spacing:.01em;margin:0 0 18px}
+h1{font-size:clamp(44px,6vw,96px)}h2{font-size:clamp(36px,4.4vw,68px)}
+h3{margin:0 0 6px;font-size:19px}
+.eyb{font:600 12px/1.4 var(--mono);letter-spacing:.22em;color:var(--sig);text-transform:uppercase;margin:0 0 16px}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--mut);max-width:60ch;margin:0}
+section{position:relative;padding:12vh 5vw}
+.wide{max-width:1320px;margin:0 auto}
+
+/* navegação */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:22px;padding:12px 3.2vw;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;margin-right:auto}
+.brand img{height:40px}
+nav .l{text-decoration:none;font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+nav .l em{font:600 10.5px var(--mono);font-style:normal;color:var(--mut)}
+nav .l:hover em{color:var(--sig)}
+nav .bk{border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+nav .bk:hover{border-color:var(--sig)}
+@media(max-width:760px){nav .l:not(.bk){display:none}}
+
+/* abertura */
+.hero{padding:10vh 5vw 4vh}
+.hero .wide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5vw;align-items:end}
+.hero .meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.hero .meta div{padding:14px 0;border-bottom:1px solid var(--line)}
+.hero .meta div:nth-child(odd){border-right:1px solid var(--line);padding-right:16px}.hero .meta div:nth-child(even){padding-left:16px}
+.hero dt{font:600 10.5px/1 var(--mono);letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.hero dd{margin:6px 0 0;font:800 24px/1.05 'Baloo 2',Poppins,sans-serif}
+@media(max-width:900px){.hero .wide{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------------- telas suspensas ---------------- */
+#fases{padding-top:6vh}
+.fz{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(20px,4vw,60px);align-items:center}
+.stage{position:relative;height:min(62vh,560px);min-height:470px;perspective:1800px;perspective-origin:30% 40%}
+.rig{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-6%;height:46%;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;
+  transform:rotateX(74deg);transform-origin:bottom;opacity:.55;pointer-events:none;-webkit-mask:radial-gradient(60% 80% at 50% 100%,#000,transparent);mask:radial-gradient(60% 80% at 50% 100%,#000,transparent)}
+.scr{pointer-events:auto;position:absolute;left:2%;top:14%;width:clamp(170px,15vw,228px);aspect-ratio:3/4;border:0;padding:0;margin:0;border-radius:18px;cursor:pointer;background:#0d2a50;
+  transform-style:preserve-3d;
+  transform:translateX(calc(var(--i) * clamp(56px,6.6vw,98px))) translateY(calc(var(--i) * 10px)) translateZ(calc(var(--i) * -45px)) rotateY(-30deg);
+  transition:transform .8s var(--ease),filter .5s,opacity .5s,box-shadow .5s;
+  box-shadow:0 40px 70px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12);outline:none}
+.scr::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%);pointer-events:none}
+.scr .im{position:absolute;inset:0;border-radius:inherit;overflow:hidden;display:grid;place-items:center}
+.scr .im img{width:100%;height:100%;object-fit:cover}
+.scr .im.ct{background:#e6ecf2;grid-template-rows:1fr auto;padding:12px 0 44px}.scr .im.ct img{object-fit:contain;width:80%;height:100%;min-height:0}
+.scr .im.og{background:#1f2b5a}.scr .im.og img{object-fit:contain}
+.scr .im.sy{background:radial-gradient(circle at 50% 40%,#164f86,#0a2d5c)}.scr .im.sy img{object-fit:contain;width:78%;height:78%}
+.scr .im.gr{background:#fff;grid-template-columns:repeat(3,1fr);gap:4px;padding:12px}.scr .im.gr img{object-fit:contain;width:100%;height:100%}
+.scr .im.pl{background:#f2f5f8;grid-template-columns:1fr;align-content:center;gap:8px;padding:14px}.scr .im.pl img{height:auto;object-fit:contain}
+.scr .im.fn{background:radial-gradient(circle at 50% 35%,#164f86,#0a2d5c);grid-template-rows:1fr auto;padding:14px}.scr .im.fn img{object-fit:contain;width:88%;height:100%}.scr .im.fn b{font-family:'Sedgwick Ave Display',cursive;font-weight:400;font-size:clamp(26px,2.4vw,36px);color:#fff}
+.scr .tg{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;align-items:center;font:600 10px/1 var(--mono);letter-spacing:.14em;color:#fff;background:rgba(7,26,54,.72);backdrop-filter:blur(6px);padding:8px 10px;border-radius:10px;text-transform:uppercase;transform:translateZ(1px)}
+.stage.act .scr{filter:saturate(.55) brightness(.62);opacity:.85}
+.stage.act .scr.on{filter:none;opacity:1;z-index:20;box-shadow:0 60px 100px -30px rgba(0,0,0,.85),0 0 0 2px var(--sig),0 0 60px -10px rgba(95,227,211,.5);
+  transform:translateX(calc(var(--i) * clamp(56px,6.6vw,98px))) translateY(calc(var(--i) * 10px - 22px)) translateZ(110px) rotateY(-6deg) scale(1.1)}
+.panel{position:relative;min-height:340px;z-index:5}
+.panel .n{font:800 clamp(72px,8vw,128px)/.85 'Baloo 2',sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--sig);display:block;margin-bottom:10px}
+.panel h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:10px}
+.panel p{color:var(--mut);font-size:16.5px;margin:0 0 16px}
+.panel .k{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--sig);text-transform:uppercase}
+.panel .sw{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.panel .sw.in{opacity:1;transform:none}
+.dots{display:flex;gap:6px;margin-top:22px}
+.dots button{width:34px;height:4px;border:0;border-radius:2px;background:var(--line);cursor:pointer;padding:0}
+.dots button.on{background:var(--sig)}
+.hint{font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--mut);margin-top:16px;text-transform:uppercase}
+@media(max-width:900px){
+  .rig{pointer-events:auto}
+  .fz{grid-template-columns:minmax(0,1fr)}
+  .stage{height:auto;min-height:0;perspective:none}
+  .rig{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 24px;transform:none!important}
+  .floor{display:none}
+  .scr{position:relative;left:auto;top:auto;flex:0 0 62vw;transform:none!important;scroll-snap-align:center}
+  .stage.act .scr{filter:none;opacity:1}.stage.act .scr.on{box-shadow:0 0 0 2px var(--sig)}
+  .panel{min-height:0}
+}
+
+/* ---------------- tipografia ---------------- */
+.ty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.spec{border-radius:26px;padding:30px;background:linear-gradient(160deg,#0e2e58,#0a2246);border:1px solid var(--line);position:relative;overflow:hidden}
+.spec .aa{font:400 clamp(130px,14vw,220px)/.9 'Sedgwick Ave Display',cursive;color:var(--sig)}
+.spec .nm{font:400 30px/1 'Sedgwick Ave Display',cursive;margin:10px 0 4px}
+.spec .mt{font:600 11px/1.5 var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.spec .abc{font:400 22px/1.35 'Sedgwick Ave Display',cursive;margin-top:18px;color:#dfe9f3;overflow-wrap:anywhere}
+.live{display:block;margin-top:22px;font:400 clamp(40px,4.6vw,72px)/1.05 'Sedgwick Ave Display',cursive;color:#fff;border:1.5px dashed rgba(255,255,255,.22);border-radius:16px;padding:12px 16px;outline:none;cursor:text;text-align:center}
+.live:focus{border-color:var(--sig)}
+.spec .tip{font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--mut);margin-top:10px;text-align:center;text-transform:uppercase}
+.refs{display:grid;gap:0;border-top:1px solid var(--line)}
+.ref{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ref b{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--sig);padding-top:6px}
+.ref p{margin:0;color:var(--mut);font-size:15px}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.wall figure{margin:0;border-radius:16px;background:#f2f5f8;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;transition:transform .4s var(--ease)}
+.wall figure:hover{transform:translateY(-6px) rotate(-1deg)}
+.wall img{max-width:100%;max-height:88px;object-fit:contain}
+.wall figcaption{font:600 10px/1.3 var(--mono);letter-spacing:.1em;color:#40566f;text-align:center;text-transform:uppercase}
+@media(max-width:1000px){.ty{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.wall{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------------- marca final ---------------- */
+.fm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:34px}
+.pv{border-radius:26px;height:420px;display:grid;place-items:center;transition:background .5s;overflow:hidden;border:1px solid var(--line)}
+.pv.az{background:radial-gradient(circle at 50% 40%,#164f86,#0a2d5c 70%)}.pv.cl{background:#fff}
+.lk{display:flex;align-items:center;gap:20px;transition:all .5s var(--ease)}
+.lk img{height:250px;object-fit:contain;transition:height .5s var(--ease)}
+.lk b{font:400 96px/1 'Sedgwick Ave Display',cursive;color:#fff;transition:all .5s var(--ease)}
+.pv.cl .lk b{color:#0a2d5c}
+.lk.vt{flex-direction:column;gap:2px}.lk.vt img{height:220px}.lk.vt b{font-size:64px}
+.lk.so b{display:none}.lk.so img{height:290px}
+.lk img.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}@keyframes pop{from{transform:scale(.8);opacity:.3}}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
+.ctl span{font:600 10.5px var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin:0 4px 0 10px}.ctl span:first-child{margin-left:0}
+.ctl button,.vs button{font:600 13px Poppins,sans-serif;color:var(--tx);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.ctl button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.lb{font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--mut);text-transform:uppercase;margin:0 0 10px}
+.vs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.vs button{aspect-ratio:3/4;padding:6px;border-radius:14px;background:#fff;display:grid;place-items:center;transition:transform .25s}
+.vs button img{max-width:100%;max-height:100%;object-fit:contain}
+.vs button:hover{transform:translateY(-3px)}.vs button.on{outline:2px solid var(--sig);outline-offset:2px}
+.vs.cp{grid-template-columns:repeat(2,minmax(0,1fr))}.vs.cp button{aspect-ratio:4/3}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal i{display:flex;align-items:flex-end;width:72px;height:72px;border-radius:14px;padding:8px;font:600 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:#fff;text-transform:uppercase}
+@media(max-width:900px){.fm{grid-template-columns:minmax(0,1fr)}.pv{height:300px}.lk{gap:10px}.lk img{height:110px}.lk b{font-size:42px}.lk.vt img{height:150px}.lk.vt b{font-size:44px}.lk.so img{height:200px}.vs{grid-template-columns:repeat(4,1fr)}}
+
+footer{padding:6vh 5vw 8vh;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--sig);font-weight:600}
+.rz{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rz.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rz{opacity:1;transform:none}.scr,.rig{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand wm" href="index.html"><img src="assets/img/identidade/simbolo_principal.png" alt="">EntreVias</a>
+  <a class="l" href="#fases"><em>01</em>Fases</a>
+  <a class="l" href="#tipografia"><em>02</em>Tipografia</a>
+  <a class="l" href="#marca"><em>03</em>Marca final</a>
+  <a class="l" href="materiais.html"><em>04</em>Materiais</a>
+  <a class="l bk" href="index.html">← Voltar ao site</a>
+</nav>
+
+<header class="hero">
+  <div class="wide">
+    <div class="rz">
+      <p class="eyb">Identidade visual · conceito e construção</p>
+      <h1>Como a marca da EntreVias foi construída.</h1>
+      <p class="lede">A marca nasceu dentro do ônibus e foi se aproximando de quem usa o transporte, até chegar ao passageiro que segura a alça. Cada tela abaixo é uma fase desse caminho.</p>
+      <p class="lede" style="margin-top:14px">Todo esse processo, da primeira fase à marca final, foi feito por <b>Levi Ricarte</b>, estudante de Design.</p>
+    </div>
+    <dl class="meta rz">
+      <div><dt>Ponto de partida</dt><dd>Banco do ônibus</dd></div>
+      <div><dt>Símbolo</dt><dd>O passageiro</dd></div>
+      <div><dt>Tipografia</dt><dd class="wm" style="font-weight:400">Sedgwick Ave</dd></div>
+      <div><dt>Variações</dt><dd>Cores e tons</dd></div>
+      <div style="grid-column:1/-1;border-right:0;padding-right:0"><dt>Criação</dt><dd>Levi Ricarte · estudante de Design</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section id="fases">
+  <div class="fz wide">
+    <div class="stage" id="stage">
+      <div class="rig" id="rig"><div class="floor"></div></div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="sw" id="pnl"></div>
+      <div class="dots" id="dots"></div>
+      <p class="hint">Passe o mouse (ou toque) em cada tela</p>
+    </div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wide">
+    <p class="eyb rz">Conceito tipográfico</p>
+    <div class="ty">
+      <div class="rz">
+        <h2>A voz da rua.</h2>
+        <p class="lede">A tipografia não foi escolhida ao acaso. A parada fica na rua, e a marca fala a mesma língua da cidade: letras feitas à mão, sinais que se reconhecem de longe e cores da sinalização urbana.</p>
+        <div class="refs" style="margin-top:28px">
+          <div class="ref"><b>01</b><div><h3>Escrita de rua</h3><p>A Sedgwick Ave Display tem traço de marcador, solto e irregular, como o grafite e as letras pintadas à mão nos muros do Recife.</p></div></div>
+          <div class="ref"><b>02</b><div><h3>Sinalização urbana</h3><p>As peças com o nome usam a linguagem das placas de trânsito: o verde das placas de orientação, o amarelo de advertência, o octógono do “pare” e o círculo das placas de regulamentação.</p></div></div>
+          <div class="ref"><b>03</b><div><h3>Comunicação da cidade</h3><p>Letreiros, faixas e cartazes colados nos postes: a cidade conversa com quem passa usando letras diretas e expressivas. A marca entra nessa conversa.</p></div></div>
+          <div class="ref"><b>04</b><div><h3>Por que importa</h3><p>Uma marca com cara de rua é reconhecida de longe e parece próxima de quem espera o ônibus. É a identidade de um espaço público, não de um produto distante.</p></div></div>
+        </div>
+      </div>
+      <div class="spec rz">
+        <div class="aa">Aa</div>
+        <div class="nm">Sedgwick Ave Display</div>
+        <div class="mt">Logomarca · site · peças com o nome EntreVias</div>
+        <div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !?&amp;</div>
+        <div class="live" contenteditable="true" spellcheck="false" aria-label="Escreva para ver a fonte">EntreVias</div>
+        <div class="tip">Clique e escreva para testar a fonte</div>
+      </div>
+    </div>
+    <div class="wall rz">
+      <figure><img src="assets/img/identidade/placa_verde.webp" alt="Placa verde com o nome EntreVias"><figcaption>Placa verde · orientação</figcaption></figure>
+      <figure><img src="assets/img/identidade/placa_amarela.webp" alt="Placa amarela com o nome EntreVias"><figcaption>Placa amarela · advertência</figcaption></figure>
+      <figure><img src="assets/img/identidade/placa_amarela_textura.webp" alt="Placa amarela com textura"><figcaption>Placa com textura</figcaption></figure>
+      <figure><img src="assets/img/identidade/placa_azul.webp" alt="Placa azul-noite com o nome EntreVias"><figcaption>Placa azul-noite</figcaption></figure>
+      <figure><img src="assets/img/identidade/octogono.webp" alt="Octógono vermelho com o nome EntreVias"><figcaption>Octógono · “pare”</figcaption></figure>
+      <figure><img src="assets/img/identidade/circulo.webp" alt="Círculo vermelho com o nome EntreVias"><figcaption>Círculo · regulamentação</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="marca">
+  <div class="wide">
+    <p class="eyb rz">Marca final</p>
+    <h2 class="rz">O passageiro é a marca.</h2>
+    <p class="lede rz">Uma pessoa de mochila segurando a alça do ônibus. O mesmo símbolo muda de cor e de tom de pele para representar todos que usam o transporte, sozinho ou ao lado do nome.</p>
+    <div class="fm">
+      <div class="rz">
+        <div class="pv az" id="pv"><div class="lk hz" id="lk"><img id="lkimg" src="assets/img/identidade/simbolo_principal.png" alt="Símbolo do EntreVias"><b>EntreVias</b></div></div>
+        <div class="ctl"><span>Disposição</span><button data-l="hz" class="on">Horizontal</button><button data-l="vt">Vertical</button><button data-l="so">Só ilustração</button><span>Fundo</span><button data-b="az" class="on">Azul</button><button data-b="cl">Claro</button></div>
+      </div>
+      <div class="rz">
+        <p class="lb">Variações de cor e tom</p>
+        <div class="vs" id="vs"></div>
+        <p class="lb">Composições</p>
+        <div class="vs cp" id="cp"></div>
+        <p class="lb">Cores do projeto</p>
+        <div class="pal"><i style="background:#1f4fb4">Azul</i><i style="background:#1e9b3c">Verde</i><i style="background:#e2b400">Amarelo</i><i style="background:#d7192a">Vermelho</i><i style="background:#0f8f8a">Verde-água</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 EntreVias · Grupo 11 · CESAR School · <a href="index.html">Voltar ao site</a> · <a href="materiais.html">Materiais e documentos</a> · <a href="https://github.com/Lorenaohana5/site_entrevias" target="_blank" rel="noopener">Código do site ↗</a> · <a href="https://github.com/Gabriel-Andradee/Entre-Vias" target="_blank" rel="noopener">Código do projeto ↗</a><br>Identidade visual por Levi Ricarte, estudante de Design.</footer>
+
+<script>
+(function () {
+  var I = 'assets/img/identidade/';
+  var F = [
+    {t: 'Inspiração', k: 'O ponto de partida', d: 'A estampa do forro dos bancos de ônibus. Um padrão que todo passageiro conhece, visto de perto em cada viagem, foi o começo da primeira marca.', h: '<div class="im"><img src="' + I + 'estampa_banco.webp" alt="Estampa do forro dos bancos de ônibus"></div>'},
+    {t: 'Primeira logomarca', k: 'A primeira versão', d: 'Anéis entrelaçados, nascidos da estampa do banco, nas cores do projeto sobre o azul-noite. Foi a primeira identidade da EntreVias.', h: '<div class="im og"><img src="' + I + 'logo_antiga.webp" alt="Primeira logomarca"></div>'},
+    {t: 'Esboços e estudos', k: 'Do conceito ao traço', d: 'O passageiro e o nome passaram a ser desenhados em contorno. Esses traços deram forma ao símbolo e à escrita da marca atual.', h: '<div class="im ct"><img src="' + I + 's_contorno.webp" alt="Esboço do símbolo"><img src="' + I + 'nome_contorno.webp" alt="Esboço do nome" style="max-height:none;width:86%"></div>'},
+    {t: 'O passageiro', k: 'O símbolo', d: 'Uma pessoa de mochila segurando a alça do ônibus. A marca coloca no centro quem usa o transporte público todos os dias.', h: '<div class="im sy"><img src="' + I + 'simbolo_principal.png" alt="Símbolo do passageiro"></div>'},
+    {t: 'Cores e tons de pele', k: 'Representar todos', d: 'O mesmo passageiro ganha cores e tons de pele diferentes. Cada pessoa que espera o ônibus pode se ver na marca.', h: '<div class="im gr">' + ['s_pele1', 's_pele2', 's_pele3', 's_roxo', 's_amarelo', 's_vermelho', 's_azul', 's_verde', 's_laranja'].map(function (n) { return '<img src="' + I + n + '.webp" alt="">'; }).join('') + '</div>'},
+    {t: 'O nome nas ruas', k: 'Tipografia e sinalização', d: 'Escrito na Sedgwick Ave Display, o nome vai para placas inspiradas na sinalização urbana: verde, amarela, azul-noite, o octógono e o círculo.', h: '<div class="im pl"><img src="' + I + 'placa_verde.webp" alt=""><img src="' + I + 'placa_amarela.webp" alt=""><img src="' + I + 'placa_azul.webp" alt=""></div>'},
+    {t: 'Marca final', k: 'Símbolo e nome', d: 'O passageiro e o nome juntos, na versão principal em verde-água e nas composições com vários passageiros, como uma comunidade em movimento.', h: '<div class="im fn"><img src="' + I + 'composicao_5.webp" alt="Composição com cinco passageiros"><b>EntreVias</b></div>'}
+  ];
+  var rig = document.getElementById('rig'), st = document.getElementById('stage'), pnl = document.getElementById('pnl'), dots = document.getElementById('dots'), cur = -1;
+  rig.insertAdjacentHTML('beforeend', F.map(function (f, i) {
+    return '<button class="scr" type="button" style="--i:' + i + ';z-index:' + (10 - i) + '" data-i="' + i + '" aria-label="Fase ' + (i + 1) + ': ' + f.t + '">' + f.h + '<span class="tg"><span>' + String(i + 1).padStart(2, '0') + '</span><span>' + f.t + '</span></span></button>';
+  }).join(''));
+  dots.innerHTML = F.map(function (f, i) { return '<button type="button" data-i="' + i + '" aria-label="Fase ' + (i + 1) + '"></button>'; }).join('');
+  var scr = rig.querySelectorAll('.scr'), db = dots.querySelectorAll('button');
+  function set(i) {
+    if (i === cur) return; cur = i; var f = F[i];
+    st.classList.add('act');
+    scr.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    db.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    pnl.classList.remove('in');
+    setTimeout(function () {
+      pnl.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="k">' + f.k + '</span><h3>' + f.t + '</h3><p>' + f.d + '</p>';
+      pnl.classList.add('in');
+    }, 160);
+  }
+  scr.forEach(function (s) {
+    var i = +s.dataset.i;
+    s.addEventListener('mouseenter', function () { set(i); });
+    s.addEventListener('focus', function () { set(i); });
+    s.addEventListener('click', function () { set(i); });
+  });
+  db.forEach(function (b) { b.onclick = function () { set(+b.dataset.i); }; });
+  // leve paralaxe do conjunto com o mouse
+  if (matchMedia('(hover:hover) and (min-width:901px)').matches) {
+    st.addEventListener('mousemove', function (e) {
+      var r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      rig.style.transform = 'rotateY(' + (x * 8).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+    });
+    st.addEventListener('mouseleave', function () { rig.style.transform = ''; });
+  }
+  set(0);
+
+  // marca final
+  var V = [['simbolo_principal', 'Verde-água (principal)', 'png'], ['s_azul', 'Azul'], ['s_verde', 'Verde'], ['s_amarelo', 'Amarelo'], ['s_laranja', 'Laranja'], ['s_vermelho', 'Vermelho'], ['s_roxo', 'Roxo'], ['s_pele1', 'Tom de pele claro'], ['s_pele2', 'Tom de pele médio'], ['s_pele3', 'Tom de pele escuro'], ['s_contorno', 'Contorno'], ['s_verde_agua', 'Verde-água']];
+  var C = [['composicao_5', 'Cinco passageiros'], ['composicao_4', 'Quatro passageiros']];
+  var src = function (v) { return I + v[0] + '.' + (v[2] || 'webp'); };
+  var vs = document.getElementById('vs'), cp = document.getElementById('cp'), img = document.getElementById('lkimg'), lk = document.getElementById('lk'), pv = document.getElementById('pv');
+  vs.innerHTML = V.map(function (v, i) { return '<button type="button"' + (i ? '' : ' class="on"') + ' data-s="' + src(v) + '" title="' + v[1] + '" aria-label="' + v[1] + '"><img src="' + src(v) + '" alt=""></button>'; }).join('');
+  cp.innerHTML = C.map(function (v) { return '<button type="button" data-s="' + src(v) + '" data-c="1" title="' + v[1] + '" aria-label="' + v[1] + '"><img src="' + src(v) + '" alt=""></button>'; }).join('');
+  document.querySelectorAll('#vs button,#cp button').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('#vs button,#cp button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); img.src = b.dataset.s;
+    };
+  });
+  document.querySelectorAll('.ctl [data-l]').forEach(function (b) { b.onclick = function () { document.querySelectorAll('.ctl [data-l]').forEach(function (x) { x.classList.toggle('on', x === b); }); lk.className = 'lk ' + b.dataset.l; }; });
+  document.querySelectorAll('.ctl [data-b]').forEach(function (b) { b.onclick = function () { document.querySelectorAll('.ctl [data-b]').forEach(function (x) { x.classList.toggle('on', x === b); }); pv.className = 'pv ' + b.dataset.b; }; });
+
+  // revelação
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .12}) : null;
+  document.querySelectorAll('.rz').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
